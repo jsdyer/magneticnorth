@@ -29,6 +29,11 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                for slug,direction in [("langley-magnetic-declination","E"),("halifax-magnetic-declination","W")]:
+                    page.goto(f"http://127.0.0.1:{server.server_port}/magneticnorth/{slug}/")
+                    expect(page.locator("#declination")).to_contain_text(direction)
+                    assert page.locator("#date").input_value() == "2026-11-28"
+                    assert "2026-11-28" in page.locator("#worked-example").inner_text()
                 page.goto(f"http://127.0.0.1:{server.server_port}/magneticnorth/")
                 expect(page.locator("#calculate")).to_be_enabled()
                 page.locator("#date").fill("2026-11-23")

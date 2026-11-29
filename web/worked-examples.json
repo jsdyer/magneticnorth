@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "langley-magnetic-declination",
+    "title": "Magnetic declination in Langley, BC — worked bearing example",
+    "description": "See a dated WMM2025 declination calculation for Langley, BC and convert a 90-degree true bearing to a magnetic bearing.",
+    "intro": "This worked example fixes the location, date and height so you can reproduce the result and see how magnetic and true bearings relate.",
+    "evidence": "WMM2025 model calculation for 28 November 2026 at 00:00 UTC, at zero metres above the WGS84 ellipsoid. This is a model prediction, not a compass observation.",
+    "anchor": "calculator",
+    "steps": [
+      "Inspect the location, date and height already filled in below.",
+      "Change the date or coordinates and choose Calculate field.",
+      "Enter a bearing and choose whether it starts from true or magnetic north."
+    ],
+    "notes": [
+      "Zero ellipsoid height is an explicit calculation input, not an assertion about the local ground or sea level. The model accepts dates in 2025–2029.",
+      "East declination is positive. True bearing equals magnetic bearing plus declination, with angles wrapped to 0–360 degrees. Local magnetic disturbances are outside this model."
+    ],
+    "sources": [
+      {
+        "title": "NOAA World Magnetic Model",
+        "url": "https://www.ncei.noaa.gov/products/world-magnetic-model"
+      },
+      {
+        "title": "WMM2025 model data",
+        "url": "https://doi.org/10.25921/aqfd-sd83"
+      }
+    ],
+    "related": [
+      {
+        "title": "Plan a route with Trailglass",
+        "url": "https://coolcode.ca/trailglass/"
+      },
+      {
+        "title": "Convert sky coordinates with Sky Geometry",
+        "url": "https://coolcode.ca/skygeometry/"
+      },
+      {
+        "title": "How to read a worked tool example",
+        "url": "https://coolcode.ca/field-notes/reading-worked-tool-examples/"
+      }
+    ],
+    "place": "langley",
+    "date": "2026-11-28",
+    "root_help": "The calculator starts at Langley with the current date. These worked pages use a fixed, visible date so you can reproduce their results. Choose another place or edit the coordinates."
+  },
+  {
+    "slug": "halifax-magnetic-declination",
+    "title": "Magnetic declination in Halifax, NS — worked bearing example",
+    "description": "See a dated WMM2025 declination calculation for Halifax, NS and convert a 90-degree true bearing to a magnetic bearing.",
+    "intro": "This worked example fixes the location, date and height so you can reproduce the result and see how magnetic and true bearings relate.",
+    "evidence": "WMM2025 model calculation for 28 November 2026 at 00:00 UTC, at zero metres above the WGS84 ellipsoid. This is a model prediction, not a compass observation.",
+    "anchor": "calculator",
+    "steps": [
+      "Inspect the location, date and height already filled in below.",
+      "Change the date or coordinates and choose Calculate field.",
+      "Enter a bearing and choose whether it starts from true or magnetic north."
+    ],
+    "notes": [
+      "Zero ellipsoid height is an explicit calculation input, not an assertion about the local ground or sea level. The model accepts dates in 2025–2029.",
+      "East declination is positive. True bearing equals magnetic bearing plus declination, with angles wrapped to 0–360 degrees. Local magnetic disturbances are outside this model."
+    ],
+    "sources": [
+      {
+        "title": "NOAA World Magnetic Model",
+        "url": "https://www.ncei.noaa.gov/products/world-magnetic-model"
+      },
+      {
+        "title": "WMM2025 model data",
+        "url": "https://doi.org/10.25921/aqfd-sd83"
+      }
+    ],
+    "related": [
+      {
+        "title": "Plan a route with Trailglass",
+        "url": "https://coolcode.ca/trailglass/"
+      },
+      {
+        "title": "Convert sky coordinates with Sky Geometry",
+        "url": "https://coolcode.ca/skygeometry/"
+      },
+      {
+        "title": "How to read a worked tool example",
+        "url": "https://coolcode.ca/field-notes/reading-worked-tool-examples/"
+      }
+    ],
+    "place": "halifax",
+    "date": "2026-11-28",
+    "root_help": "The calculator starts at Langley with the current date. These worked pages use a fixed, visible date so you can reproduce their results. Choose another place or edit the coordinates."
+  }
+]

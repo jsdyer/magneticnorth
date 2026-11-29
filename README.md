@@ -5,7 +5,7 @@
 Calculate magnetic declination, inclination and field strength at any valid coordinate using the standard NOAA/BGS **WMM2025** model. Convert between true and magnetic bearings, compare saved starting places, and inspect the model’s projected change from 2025 through 2029. All calculations run locally; no API key, account, geolocation permission or backend is required.
 
 <!-- coolcode:guide -->
-Enter latitude, longitude, WGS84 ellipsoid height and a date in **2025–2029**, or start with Langley or Halifax. East declination is positive: **true bearing = magnetic bearing + declination**. The compass drawing is a schematic, not a reading from your device. The chart shows one model’s predictions at a fixed place, not observed magnetic history. Save receipt JSON or CSV to retain your result; inputs are not saved automatically. Add places in **web/config.json** and push to publish them.
+The calculator opens with Langley and the current date. Worked Langley and Halifax pages use a fixed, visible date and prefilled coordinates so their published bearing calculations can be reproduced. Enter latitude, longitude, WGS84 ellipsoid height and a date in **2025–2029**, or start with Langley or Halifax. East declination is positive: **true bearing = magnetic bearing + declination**. The compass drawing is a schematic, not a reading from your device. The chart shows one model’s predictions at a fixed place, not observed magnetic history. Save receipt JSON or CSV to retain your result; inputs are not saved automatically. Add places in **web/config.json** and push to publish them.
 <!-- /coolcode:guide -->
 
 ## How to use it
@@ -79,3 +79,15 @@ python3 scripts/build.py
 The build requires only Python’s standard library and copies relative assets to `dist/`. Node is used for tests. Browser CI uses test-only Playwright to exercise coordinates beyond the presets, date bounds, raw components, bearing conversion, downloads and mobile layout under a project subpath.
 
 Numerical tests cover all **100 official WMM2025 test points**. Angular tolerances are 0.0051° because the published angular columns are rounded to 0.01°. Component tolerances are 0.002 nT; the JavaScript port’s observed maximum difference is below 0.001 nT. Tests also cover leap years, model expiry, poles, coefficient completeness, bearing signs and wrapping, and adding a fifth preset location.
+
+
+## Worked examples and first visit
+
+The calculator opens with Langley and the current date. Worked Langley and Halifax pages use a fixed, visible date and prefilled coordinates so their published bearing calculations can be reproduced. Examples are identified as captured, illustrative, reference-based or modelled. User input is never published as an example.
+
+- [Magnetic declination in Langley, BC — worked bearing example](https://coolcode.ca/magneticnorth/langley-magnetic-declination/)
+- [Magnetic declination in Halifax, NS — worked bearing example](https://coolcode.ca/magneticnorth/halifax-magnetic-declination/)
+
+The offline build uses Node.js to run the same model as the browser and Python to publish its result table alongside the prefilled workbench. The answer, inputs, source details, canonical URL and links are present in the initial HTML. Each build generates a sitemap from those pages. It does not assign a new source date to an unchanged capture or illustration.
+
+Edit `web/worked-examples.json` to change the explanations and sources or add another supported example. Keep its slug stable. The corresponding calculation and input fields are prepared in `scripts/example_data.mjs`; add a new example kind there when needed. Run the documented model tests, `python3 -m unittest discover -s tests -v`, and `python3 scripts/build.py`, then push to publish. Register a newly published route in the hub’s `use_cases` so it enters the main sitemap and relevant topic guides.
